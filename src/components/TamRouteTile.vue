@@ -1,10 +1,10 @@
 <template>
-    <main>
+    <main :style="`background-color: #${ui.color}`">
         <h1>Ligne {{ ui.line }}</h1>
         <div class="direction" v-for="[v,k] in ui.directions.entries()">
             <h2>Direction <b>{{ v }}</b></h2>
             <div class="delay-container">
-                <v-chip variant="elevated" size="large" color="white" v-for="d in k">{{ d }} sec</v-chip>
+                <v-chip variant="elevated" size="large" color="white" v-for="d in k">{{ d }} min</v-chip>
             </div>
         </div>
     </main>
@@ -24,6 +24,7 @@ export default class TamRouteTile extends Vue {
 
     private ui = {
         line: "?",
+        color: "#000000",
         directions: new Map<string, number[]>(),
     }
 
@@ -43,13 +44,19 @@ export default class TamRouteTile extends Vue {
             if (isNotUndefined(routes)) {
                 this.ui.line = this.line!;
                 routes!.forEach(route => {
+                    this.ui.color = route.color;
+                    let delay = this.toMinute(route.delay);
                     if (this.ui.directions.has(route.direction))
-                        this.ui.directions.get(route.direction)!.push(route.delay);
+                        this.ui.directions.get(route.direction)!.push(delay);
                     else
-                        this.ui.directions.set(route.direction, [route.delay]);
+                        this.ui.directions.set(route.direction, [delay]);
                 });
             }
         }
+    }
+
+    private toMinute(value: number) : number {
+        return Math.floor(value / 60);
     }
 
 }
@@ -61,8 +68,6 @@ main {
     display: flex;
     flex-direction: column;
     align-items: start;
-
-    background-color: #4545e7;
 
     border-radius: 20px;
     box-shadow: 4px 4px 10px black;
@@ -87,7 +92,7 @@ h1 {
 }
 
 div.direction {
-    height: 150px;
+    height: 90px;
     width: 100%;
 }
 

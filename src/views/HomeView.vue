@@ -1,6 +1,5 @@
 <template>
     <main>
-        <p>Hello World</p>
         <div class="route-container">
             <tam-route-tile v-for="line in routes.keys()" :line="line"/>
         </div>
@@ -45,6 +44,9 @@ main {
 
 .route-container {
     width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 </style>
