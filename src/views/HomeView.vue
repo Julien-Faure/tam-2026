@@ -1,18 +1,50 @@
 <template>
-    <p>Hello World</p>
+    <main>
+        <p>Hello World</p>
+        <div class="route-container">
+            <tam-route-tile v-for="line in routes.keys()" :line="line"/>
+        </div>
+    </main>
 </template>
 
 <script lang="ts">
 import {Vue, Component} from 'vue-facing-decorator';
+import TamRepositoryCSV from "@/repositories/TamRepositoryCSV.ts";
+import RouteItem from "@/components/RouteItem.vue";
+import type TamRouteEntity from "@/entities/TamRouteEntity.ts";
+import {useRouteStore} from "@/stores/routeStore.ts";
+import TamRouteTile from "@/components/TamRouteTile.vue";
 
 @Component({
-    components: {}
+    components: {TamRouteTile, RouteItem}
 })
 export default class HomeView extends Vue {
+
+    private routes = useRouteStore().routes;
+
+    mounted() {
+        new TamRepositoryCSV().get_routes("PL. DE L'EUROPE", "MOSSON")
+            .then(value => {
+                console.log(value);
+                useRouteStore().setRoutes(value);
+            })
+            .catch(console.error);
+    }
 
 }
 </script>
 
 <style scoped>
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.route-container {
+    width: 500px;
+}
 
 </style>
