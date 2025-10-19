@@ -1,0 +1,104 @@
+<template>
+    <main>
+        <h1>Ligne {{ ui.line }}</h1>
+        <div class="direction" v-for="[v,k] in ui.directions.entries()">
+            <h2>Direction <b>{{ v }}</b></h2>
+            <div class="delay-container">
+                <v-chip variant="elevated" size="large" color="white" v-for="d in k">{{ d }} sec</v-chip>
+            </div>
+        </div>
+    </main>
+</template>
+
+<script lang="ts">
+import {Vue, Component, Prop} from 'vue-facing-decorator';
+import {isNotUndefined} from "@/utils/TypeScript.ts";
+import {useRouteStore} from "@/stores/routeStore.ts";
+import {watch} from "vue";
+
+@Component({})
+export default class TamRouteTile extends Vue {
+
+    @Prop
+    private line?: string;
+
+    private ui = {
+        line: "?",
+        directions: new Map<string, number[]>(),
+    }
+
+    mounted() {
+        this.refreshUi();
+
+        watch(
+            () => this.line,
+            () => this.refreshUi()
+        )
+    }
+
+    private refreshUi() {
+        if (isNotUndefined(this.line)) {
+            const routes = useRouteStore().routes.get(this.line!);
+            console.log(this.line, routes);
+            if (isNotUndefined(routes)) {
+                this.ui.line = this.line!;
+                routes!.forEach(route => {
+                    if (this.ui.directions.has(route.direction))
+                        this.ui.directions.get(route.direction)!.push(route.delay);
+                    else
+                        this.ui.directions.set(route.direction, [route.delay]);
+                });
+            }
+        }
+    }
+
+}
+</script>
+
+<style scoped>
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+
+    background-color: #4545e7;
+
+    border-radius: 20px;
+    box-shadow: 4px 4px 10px black;
+}
+
+h1, div.direction {
+    color: white;
+}
+
+h1 {
+    height: 80px;
+    width: 100%;
+
+    display: flex;
+    align-items: end;
+
+    border-bottom-style: solid;
+    border-bottom-color: gray;
+    border-bottom-width: 2px;
+
+    font-size:  3.2em;
+}
+
+div.direction {
+    height: 150px;
+    width: 100%;
+}
+
+div.direction h2 {
+    margin-left: 10px;
+}
+
+div.delay-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+    gap: 10px;
+}
+</style>
