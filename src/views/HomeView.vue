@@ -23,7 +23,7 @@ export default class HomeView extends Vue {
     private routes = useRouteStore().routes;
 
     mounted() {
-        new TamRepositoryCSV().get_routes("PL. DE L'EUROPE", "MOSSON")
+        new TamRepositoryCSV().getRoutesByDeparture("PL. DE L'EUROPE")
             .then(value => {
                 console.log(value);
                 useRouteStore().setRoutes(value);
