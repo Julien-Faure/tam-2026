@@ -22,7 +22,7 @@ export default class HomeView extends Vue {
     private routes = useRouteStore().routes;
 
     mounted() {
-        new TamRepositoryCSV().getRoutesByDeparture("PL. DE L'EUROPE")
+        new TamRepositoryCSV().getRoutesByDeparture("GARE ST-ROCH T1")
             .then(value => {
                 console.log(value);
                 useRouteStore().setRoutes(value);
@@ -43,7 +43,9 @@ main {
 }
 
 .route-container {
-    width: 500px;
+    min-width: 400px;
+    width: 95vw;
+    max-width: 800px;
     display: flex;
     flex-direction: column;
     gap: 20px;
