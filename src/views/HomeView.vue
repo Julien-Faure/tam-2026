@@ -1,9 +1,18 @@
 <template>
-    <main>
-        <div class="route-container">
-            <tam-route-tile v-for="line in routes.keys()" :line="line"/>
-        </div>
-    </main>
+    <v-app>
+        <main>
+            <div class="route-container">
+                <tam-route-tile v-for="line in routes.keys()" :line="line"/>
+            </div>
+        </main>
+        <v-fab
+            icon="mdi-magnify"
+            variant="flat"
+            color="primary"
+            size="large"
+            :style="{ position: 'fixed', bottom: '16px', right: '16px' }"
+        />
+    </v-app>
 </template>
 
 <script lang="ts">
