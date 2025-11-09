@@ -11,7 +11,15 @@
             color="primary"
             size="large"
             :style="{ position: 'fixed', bottom: '16px', right: '16px' }"
+            @click="ui.overlay = true"
         />
+        <v-overlay v-model="ui.overlay">
+            <v-card
+                subtitle="This is a card subtitle"
+                text="Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi, ratione debitis quis est labore voluptatibus!"
+                title="This is a title"
+            ></v-card>
+        </v-overlay>
     </v-app>
 </template>
 
@@ -29,6 +37,9 @@ import TamRouteTile from "@/components/TamRouteTile.vue";
 export default class HomeView extends Vue {
 
     private routes = useRouteStore().routes;
+    private ui = {
+        overlay: false,
+    }
 
     mounted() {
         new TamRepositoryCSV().getRoutesByDeparture("GARE ST-ROCH T1")
