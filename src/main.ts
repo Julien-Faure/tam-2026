@@ -26,7 +26,8 @@ import {
     VTabs,
     VTabsWindow, VTabsWindowItem,
     VSnackbar,
-    VFab
+    VFab,
+    VOverlay,
 } from "vuetify/components";
 
 const vuetify = createVuetify({
@@ -44,7 +45,8 @@ const vuetify = createVuetify({
         VListItem,
         VBtn,
         VSnackbar,
-        VFab
+        VFab,
+        VOverlay
     },
     directives,
 });
