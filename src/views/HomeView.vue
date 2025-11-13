@@ -1,5 +1,4 @@
 <template>
-    <v-app>
         <main>
             <div class="route-container">
                 <tam-route-tile v-for="line in routes.keys()" :line="line"/>
@@ -14,13 +13,8 @@
             @click="ui.overlay = true"
         />
         <v-overlay v-model="ui.overlay">
-            <v-card
-                subtitle="This is a card subtitle"
-                text="Lorem ipsum dolor sit amet consectetur adipisicing elit. Commodi, ratione debitis quis est labore voluptatibus!"
-                title="This is a title"
-            ></v-card>
+
         </v-overlay>
-    </v-app>
 </template>
 
 <script lang="ts">
@@ -35,6 +29,14 @@ import TamRouteTile from "@/components/TamRouteTile.vue";
     components: {TamRouteTile, RouteItem}
 })
 export default class HomeView extends Vue {
+
+    private states = [
+        { name: 'Florida', abbr: 'FL' },
+        { name: 'Georgia', abbr: 'GA' },
+        { name: 'Nebraska', abbr: 'NE' },
+        { name: 'California', abbr: 'CA' },
+        { name: 'New York', abbr: 'NY' },
+    ]
 
     private routes = useRouteStore().routes;
     private ui = {
@@ -70,5 +72,4 @@ main {
     flex-direction: column;
     gap: 20px;
 }
-
 </style>
