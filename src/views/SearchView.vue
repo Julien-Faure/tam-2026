@@ -19,7 +19,8 @@
             <v-col>
                 <h2>Historique</h2>
                 <v-list
-                    :items="items"
+                    :items="history"
+                    @click:select="(item) => select(item.id)"
                 />
             </v-col>
         </v-row>
@@ -46,7 +47,7 @@ export default class SearchView extends Vue {
     private store = useStopStore();
     private stops: string[] = [];
 
-    private items = ["toto", "tata", "tutu"]
+    private history: string[] = []
 
     private ui = {
         overlay: false
@@ -62,6 +63,7 @@ export default class SearchView extends Vue {
     private async refreshUi(): Promise<void> {
         await this.store.load();
         this.stops = this.store.stops;
+        this.history = this.store.history;
     }
 
     private select(stop: string): void {

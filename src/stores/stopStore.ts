@@ -6,6 +6,7 @@ import {useRouteStore} from "@/stores/routeStore.ts";
 
 export const useStopStore = defineStore('stop', () => {
     const stops = ref([] as string[]);
+    const history = ref([] as string[]);
     let actual = ref("");
 
     async function init() {
@@ -16,18 +17,19 @@ export const useStopStore = defineStore('stop', () => {
     }
 
     async function load() {
-        try{
+        try {
             stops.value = await new TamRepositoryCSV().getALlDepartures();
-        }catch (e) {
+        } catch (e) {
             console.error(e)
         }
     }
 
-    async function setActual(stop : string) {
+    async function setActual(stop: string) {
         if (stop !== actual.value) {
             actual.value = stop;
             localStorage.setItem(LOCAL_STORAGE_KEY_ACTUAL_STOP, stop);
             await loadRoutesFromActualStop();
+            addToHistory(stop)
         }
     }
 
@@ -36,5 +38,16 @@ export const useStopStore = defineStore('stop', () => {
         useRouteStore().setRoutes(routes);
     }
 
-    return {stops, actual, load,setActual, init};
+    function addToHistory(stop: string) {
+        if (history.value.includes(stop)) {
+            history.value.splice(history.value.indexOf(stop), 1);
+        }
+        history.value.unshift(stop);
+        if (history.value.length > 5) {
+            history.value.pop();
+        }
+        console.log("history", history.value)
+    }
+
+    return {stops, actual, load, setActual, init, history};
 })
