@@ -118,8 +118,8 @@ importers:
         specifier: ^2.2.0
         version: 2.2.12(typescript@5.7.3)
       vuetify:
-        specifier: ^3.10.4
-        version: 3.10.5(typescript@5.7.3)(vue@3.5.22(typescript@5.7.3))
+        specifier: ^3.11.4
+        version: 3.11.4(typescript@5.7.3)(vue@3.5.22(typescript@5.7.3))
 
 packages:
 
@@ -3510,8 +3510,8 @@ packages:
       typescript:
         optional: true
 
-  vuetify@3.10.5:
-    resolution: {integrity: sha512-3h1onfjcj04B+LJ0cXvGrOOe6C3652JAlyUAuGKgQXwhP9Oe1hAfdM6+svXR5Dt1xC39lQEGqJdacZtwisUEoQ==}
+  vuetify@3.11.4:
+    resolution: {integrity: sha512-614MKpopMzNjkQVD5CS/xr77p4CqtF2wNqQByAi7oTEcKzA+gOsy5O3l97ZIqomNidOSGXyVg5s6t5bNO9p4+Q==}
     peerDependencies:
       typescript: '>=4.7'
       vite-plugin-vuetify: '>=2.1.0'
@@ -7428,7 +7428,7 @@ snapshots:
     optionalDependencies:
       typescript: 5.7.3
 
-  vuetify@3.10.5(typescript@5.7.3)(vue@3.5.22(typescript@5.7.3)):
+  vuetify@3.11.4(typescript@5.7.3)(vue@3.5.22(typescript@5.7.3)):
     dependencies:
       vue: 3.5.22(typescript@5.7.3)
     optionalDependencies:
