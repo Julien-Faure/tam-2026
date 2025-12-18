@@ -10,35 +10,25 @@
             color="primary"
             size="large"
             :style="{ position: 'fixed', bottom: '16px', right: '16px' }"
-            @click="ui.overlay = true"
+            @click="goTo('search')"
         />
-        <v-overlay v-model="ui.overlay">
-
-        </v-overlay>
 </template>
 
 <script lang="ts">
 import {Vue, Component} from 'vue-facing-decorator';
 import TamRepositoryCSV from "@/repositories/TamRepositoryCSV.ts";
 import RouteItem from "@/components/RouteItem.vue";
-import type TamRouteEntity from "@/entities/TamRouteEntity.ts";
 import {useRouteStore} from "@/stores/routeStore.ts";
 import TamRouteTile from "@/components/TamRouteTile.vue";
+import { useRouter } from 'vuetify/lib/composables/router';
 
 @Component({
     components: {TamRouteTile, RouteItem}
 })
 export default class HomeView extends Vue {
+    private router = useRouter();
 
-    private states = [
-        { name: 'Florida', abbr: 'FL' },
-        { name: 'Georgia', abbr: 'GA' },
-        { name: 'Nebraska', abbr: 'NE' },
-        { name: 'California', abbr: 'CA' },
-        { name: 'New York', abbr: 'NY' },
-    ]
-
-    private routes = useRouteStore().routes;
+    private routes = useRouteStore().routes
     private ui = {
         overlay: false,
     }
@@ -50,6 +40,10 @@ export default class HomeView extends Vue {
                 useRouteStore().setRoutes(value);
             })
             .catch(console.error);
+    }
+
+    private goTo(target : string) : void{
+        this.router!.push({ name: target });
     }
 
 }
