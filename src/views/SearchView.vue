@@ -1,11 +1,19 @@
 <template>
-    <main class="search-container">
-        <v-autocomplete
-            :filter-keys="['title', 'raw.abbr']"
-            :items="states"
-            label="State"
-            @update:modelValue="select"
-        />
+    <v-app>
+        <v-row
+            align="start"
+            style="height: 200px;"
+            no-gutters
+        >
+            <v-col>
+                <v-autocomplete
+                    :items="states"
+                    label="State"
+                    @update:modelValue="select"
+                />
+            </v-col>
+        </v-row>
+
         <v-fab
             icon="mdi-close"
             variant="elevated"
@@ -14,7 +22,7 @@
             :style="{ position: 'fixed', bottom: '16px', right: '16px' }"
             @click="goTo('home')"
         />
-    </main>
+    </v-app>
 </template>
 
 <script lang="ts">
@@ -64,9 +72,11 @@ export default class SearchView extends Vue {
 <style scoped>
 
 .search-container {
-    width: 100vw;
-    height: 100vh;
-    background-color: white;
+
+}
+
+input {
+    border: none;
 }
 
 </style>
