@@ -21,8 +21,6 @@
 import {Vue, Component} from 'vue-facing-decorator';
 import {useRouter} from 'vuetify/lib/composables/router';
 import {useStopStore} from "@/stores/stopStore.ts";
-import TamRepositoryCSV from "@/repositories/TamRepositoryCSV.ts";
-import {useRouteStore} from "@/stores/routeStore.ts";
 
 @Component({})
 export default class SearchView extends Vue {
