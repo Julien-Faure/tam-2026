@@ -4,7 +4,7 @@
         <div class="direction" v-for="[v,k] in ui.directions.entries()">
             <h2>Direction <b>{{ v }}</b></h2>
             <div class="delay-container">
-                <v-chip variant="elevated" size="large" color="white" v-for="d in k">{{ d }} min</v-chip>
+                <v-chip variant="elevated"  color="white" v-for="d in k">{{ d }} min</v-chip>
             </div>
         </div>
     </main>
@@ -78,8 +78,9 @@ h1, div.direction {
 }
 
 h1 {
-    height: 80px;
+    height: 60px;
     width: 100%;
+    margin-left: 5px;
 
     display: flex;
     align-items: end;
@@ -88,7 +89,7 @@ h1 {
     border-bottom-color: gray;
     border-bottom-width: 2px;
 
-    font-size:  3.2em;
+    font-size:  2.2em;
 }
 
 div.direction {
@@ -97,7 +98,8 @@ div.direction {
 }
 
 div.direction h2 {
-    margin-left: 10px;
+    margin-left: 5px;
+    font-size: 1.1em;
 }
 
 div.delay-container {
