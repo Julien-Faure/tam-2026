@@ -16,7 +16,6 @@
 
 <script lang="ts">
 import {Vue, Component} from 'vue-facing-decorator';
-import TamRepositoryCSV from "@/repositories/TamRepositoryCSV.ts";
 import RouteItem from "@/components/RouteItem.vue";
 import {useRouteStore} from "@/stores/routeStore.ts";
 import TamRouteTile from "@/components/TamRouteTile.vue";
@@ -27,11 +26,7 @@ import { useRouter } from 'vuetify/lib/composables/router';
 })
 export default class HomeView extends Vue {
     private router = useRouter();
-
     private routes = useRouteStore().routes
-    private ui = {
-        overlay: false,
-    }
 
     mounted() {
 

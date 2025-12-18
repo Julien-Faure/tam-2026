@@ -48,14 +48,13 @@ export default class SearchView extends Vue {
 
     private select(stop: string): void {
         console.log(`He want ${stop}`)
-        this.store.actual = stop;
-        new TamRepositoryCSV().getRoutesByDeparture(stop)
-            .then(value => {
-                console.log(value);
-                useRouteStore().setRoutes(value);
+        this.store.setActual(stop)
+            .then(() => {
                 this.goTo("home");
             })
-            .catch(console.error);
+            .catch(reason => {
+                console.error(`Unable to select stop '${stop}' : ${reason}`);
+            });
     }
 
     private goTo(target: string): void {
