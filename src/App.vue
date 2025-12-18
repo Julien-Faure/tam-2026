@@ -11,9 +11,12 @@ import {useStopStore} from "@/stores/stopStore.ts";
 })
 export default class App extends Vue {
 
-  public mounted(){
-      useStopStore().init()
-          .catch(reason => console.error(`Unable to init stops store : ${reason}`));
+  private async mounted(){
+      try {
+          await useStopStore().init();
+      }catch (reason) {
+          console.error(`Unable to init stops store : ${reason}`)
+      }
   }
 
 }

@@ -46,12 +46,7 @@ export default class SearchView extends Vue {
     private router = useRouter();
     private store = useStopStore();
     private stops: string[] = [];
-
-    private history: string[] = []
-
-    private ui = {
-        overlay: false
-    }
+    private history: string[] = [];
 
     private mounted() {
         this.refreshUi()

@@ -1,7 +1,7 @@
 import {defineStore} from 'pinia';
 import {ref} from "vue";
 import TamRepositoryCSV from "@/repositories/TamRepositoryCSV.ts";
-import {LOCAL_STORAGE_KEY_ACTUAL_STOP} from "@/Settings.ts";
+import {LOCAL_STORAGE_KEY_ACTUAL_STOP, LOCAL_STORAGE_KEY_HISTORY_STOPS} from "@/Settings.ts";
 import {useRouteStore} from "@/stores/routeStore.ts";
 
 export const useStopStore = defineStore('stop', () => {
@@ -14,6 +14,10 @@ export const useStopStore = defineStore('stop', () => {
         if (actual.value !== "") {
             await loadRoutesFromActualStop()
         }
+
+        let historySaved = localStorage.getItem(LOCAL_STORAGE_KEY_HISTORY_STOPS) || "[]";
+        history.value.push(...JSON.parse(historySaved!));
+        console.log("history init", history.value)
     }
 
     async function load() {
@@ -46,7 +50,7 @@ export const useStopStore = defineStore('stop', () => {
         if (history.value.length > 5) {
             history.value.pop();
         }
-        console.log("history", history.value)
+        localStorage.setItem(LOCAL_STORAGE_KEY_HISTORY_STOPS, JSON.stringify(history.value));
     }
 
     return {stops, actual, load, setActual, init, history};
