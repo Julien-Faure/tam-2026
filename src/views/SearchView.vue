@@ -3,8 +3,8 @@
         <v-autocomplete
             :filter-keys="['title', 'raw.abbr']"
             :items="states"
-            item-title="name"
             label="State"
+            @update:modelValue="select"
         />
         <v-fab
             icon="mdi-close"
@@ -19,25 +19,47 @@
 
 <script lang="ts">
 import {Vue, Component} from 'vue-facing-decorator';
-import { useRouter } from 'vuetify/lib/composables/router';
+import {useRouter} from 'vuetify/lib/composables/router';
+import {useStopStore} from "@/stores/stopStore.ts";
+import TamRepositoryCSV from "@/repositories/TamRepositoryCSV.ts";
+import {useRouteStore} from "@/stores/routeStore.ts";
 
 @Component({})
 export default class SearchView extends Vue {
     private router = useRouter();
-    private states = [
-        { name: 'Florida', abbr: 'FL' },
-        { name: 'Georgia', abbr: 'GA' },
-        { name: 'Nebraska', abbr: 'NE' },
-        { name: 'California', abbr: 'CA' },
-        { name: 'New York', abbr: 'NY' },
-    ];
+    private store = useStopStore();
+    private states: string[] = [];
 
     private ui = {
-        overlay : false
+        overlay: false
     }
 
-    private goTo(target : string) : void{
-        this.router!.push({ name: target });
+    private mounted() {
+        this.refreshUi()
+            .catch(reason => {
+                console.error(`Unable to load UI : ${reason}`);
+            });
+    }
+
+    private async refreshUi(): Promise<void> {
+        await this.store.load();
+        this.states = this.store.stops;
+    }
+
+    private select(stop: string): void {
+        console.log(`He want ${stop}`)
+        this.store.actual = stop;
+        new TamRepositoryCSV().getRoutesByDeparture(stop)
+            .then(value => {
+                console.log(value);
+                useRouteStore().setRoutes(value);
+                this.goTo("home");
+            })
+            .catch(console.error);
+    }
+
+    private goTo(target: string): void {
+        this.router!.push({name: target});
     }
 }
 </script>
