@@ -1,5 +1,6 @@
 <template>
         <main>
+            <h1>{{ actualStop }}</h1>
             <div class="route-container">
                 <tam-route-tile v-for="line in routes.keys()" :line="line"/>
             </div>
@@ -20,13 +21,16 @@ import RouteItem from "@/components/RouteItem.vue";
 import {useRouteStore} from "@/stores/routeStore.ts";
 import TamRouteTile from "@/components/TamRouteTile.vue";
 import { useRouter } from 'vuetify/lib/composables/router';
+import {useStopStore} from "@/stores/stopStore.ts";
 
 @Component({
     components: {TamRouteTile, RouteItem}
 })
 export default class HomeView extends Vue {
     private router = useRouter();
-    private routes = useRouteStore().routes
+    private routes = useRouteStore().routes;
+
+    private actualStop = useStopStore().actual;
 
     mounted() {
 
