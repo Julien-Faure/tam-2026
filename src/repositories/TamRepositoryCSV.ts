@@ -5,6 +5,7 @@ import Papa from 'papaparse';
 
 const TAM_DATA_URL = "public/data/tam.csv";
 const LINE_DETAILS_DATA_URL = "public/data/routes.csv";
+
 export default class TamRepositoryCSV implements TamRepository {
     async getRoutesByDeparture(departure: string): Promise<TamRouteEntity[]> {
         const dataWithoutColor = await new Promise<TamRouteEntity[]>((resolve, reject) => {
@@ -59,5 +60,27 @@ export default class TamRepositoryCSV implements TamRepository {
             });
         });
     }
+
+    /**********************************************************************************************/
+
+    async getALlDepartures(): Promise<string[]> {
+        return await new Promise<string[]>((resolve, reject) => {
+            Papa.parse(TAM_DATA_URL, {
+                download: true,
+                header: true,
+                dynamicTyping: true,
+                skipEmptyLines: true,
+                complete: (results) => {
+                    const allStopWithDuplicate = results.data.map((value: any) => value.stop_name)
+                    const uniqueStops = [...new Set(allStopWithDuplicate)];
+                    resolve(uniqueStops);
+                },
+                error: (err) => {
+                    reject(err);
+                }
+            });
+        });
+    }
+
 
 }
