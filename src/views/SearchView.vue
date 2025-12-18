@@ -7,7 +7,7 @@
             <v-col>
                 <v-autocomplete
                     :items="stops"
-                    label="Stop"
+                    label="Rechercher.."
                     @update:modelValue="select"
                 />
             </v-col>
