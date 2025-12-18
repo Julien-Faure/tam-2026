@@ -1,15 +1,25 @@
 <template>
-    <v-app>
+    <v-container>
         <v-row
             align="start"
-            style="height: 200px;"
             no-gutters
         >
             <v-col>
                 <v-autocomplete
-                    :items="states"
-                    label="State"
+                    :items="stops"
+                    label="Stop"
                     @update:modelValue="select"
+                />
+            </v-col>
+        </v-row>
+        <v-row
+            align="center"
+            no-gutters
+        >
+            <v-col>
+                <h2>Historique</h2>
+                <v-list
+                    :items="items"
                 />
             </v-col>
         </v-row>
@@ -22,7 +32,7 @@
             :style="{ position: 'fixed', bottom: '16px', right: '16px' }"
             @click="goTo('home')"
         />
-    </v-app>
+    </v-container>
 </template>
 
 <script lang="ts">
@@ -34,7 +44,9 @@ import {useStopStore} from "@/stores/stopStore.ts";
 export default class SearchView extends Vue {
     private router = useRouter();
     private store = useStopStore();
-    private states: string[] = [];
+    private stops: string[] = [];
+
+    private items = ["toto", "tata", "tutu"]
 
     private ui = {
         overlay: false
@@ -49,7 +61,7 @@ export default class SearchView extends Vue {
 
     private async refreshUi(): Promise<void> {
         await this.store.load();
-        this.states = this.store.stops;
+        this.stops = this.store.stops;
     }
 
     private select(stop: string): void {
@@ -71,12 +83,9 @@ export default class SearchView extends Vue {
 
 <style scoped>
 
-.search-container {
 
-}
-
-input {
-    border: none;
+h2 {
+    text-align: center;
 }
 
 </style>
