@@ -7,6 +7,7 @@ export const useRouteStore = defineStore('route', () =>{
     const routes = ref(new Map<string, TamRouteEntity[]>());
 
     function setRoutes(rawRoutes : TamRouteEntity[]) {
+        routes.value.clear();
         rawRoutes.forEach((route) => {
             let r = routes.value;
             if (r.has(route.line)) {
