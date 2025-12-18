@@ -34,12 +34,7 @@ export default class HomeView extends Vue {
     }
 
     mounted() {
-        new TamRepositoryCSV().getRoutesByDeparture("GARE ST-ROCH T1")
-            .then(value => {
-                console.log(value);
-                useRouteStore().setRoutes(value);
-            })
-            .catch(console.error);
+
     }
 
     private goTo(target : string) : void{
