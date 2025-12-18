@@ -54,7 +54,7 @@ main {
 }
 
 .route-container {
-    min-width: 400px;
+    min-width: 300px;
     width: 95vw;
     max-width: 800px;
     display: flex;
