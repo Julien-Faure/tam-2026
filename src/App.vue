@@ -3,6 +3,7 @@
 import {Vue} from "vue-facing-decorator";
 import {Component} from "vue-facing-decorator";
 import {useNetworkStore} from "@/stores/networkStore.ts";
+import {useStopStore} from "@/stores/stopStore.ts";
 
 @Component({
   methods: {useNetworkStore},
@@ -10,8 +11,12 @@ import {useNetworkStore} from "@/stores/networkStore.ts";
 })
 export default class App extends Vue {
 
-  public mounted(){
-
+  private async mounted(){
+      try {
+          await useStopStore().init();
+      }catch (reason) {
+          console.error(`Unable to init stops store : ${reason}`)
+      }
   }
 
 }

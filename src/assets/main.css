@@ -1,0 +1,10 @@
+
+
+@font-face {
+    font-family: 'Open Sans';
+    src: url('/public/fonts/OpenSans.ttf');
+}
+
+body {
+    font-family: "Open Sans", serif;
+}
